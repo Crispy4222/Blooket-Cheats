@@ -12,6 +12,17 @@ There are 3 good methods to using these scripts:
 3. Copying a script and running it in the inspect element console
 </details>
 
+## Building
+
+Install dependencies and generate the minified cheats into the `dist/` directory:
+
+```bash
+npm install
+npm run build
+```
+
+The output mirrors the source folder structure with `.min.js` files suitable for bookmarklets.
+
 <details><summary><h3>What can I do if JavaScript is blocked?</h3></summary>
 
 We don't actually know what to do about this or how to fix it, sorry.
@@ -24,7 +35,7 @@ Make sure you're running it properly (see [How to use](https://github.com/05Konz
 
 <details><summary><h3>Which script should I use to make a bookmarklet?</h3></summary>
 
-You should use the scripts ending in ".min.js", as using the others will have errors due to formatting.
+Use the scripts ending in ".min.js" from the `dist/` folder. Run `npm run build` to generate them if they are missing.
 </details>
 
 <details><summary><h3>Can you give me infinite tokens / bypass daily limit / permanently give me blooks / change pack luck?</h3></summary>
