@@ -1,0 +1,24 @@
+{
+  "errorMessage": "Cheat may be outdated. Continue?",
+  "scripts": {
+    "global/autoAnswer.js": { "lastUpdated": 1693429947379 },
+    "global/changeBlookIngame.js": { "lastUpdated": 1693429947381 },
+    "global/everyAnswerCorrect.js": { "lastUpdated": 1693429947386 },
+    "global/floodGame.js": { "lastUpdated": 1693429947388 },
+    "global/getDailyRewards.js": { "lastUpdated": 1696542129449 },
+    "global/highlightAnswers.js": { "lastUpdated": 1693429947392 },
+    "global/removeNameLimit.js": { "lastUpdated": 1693429947412 },
+    "global/removeRandomName.js": { "lastUpdated": 1693429947415 },
+    "global/sellCheapDuplicates.js": { "lastUpdated": 1693429947420 },
+    "global/sellDuplicateBlooks.js": { "lastUpdated": 1693429947422 },
+    "global/simulatePack.js": { "lastUpdated": 1693429947425 },
+    "global/simulateUnlock.js": { "lastUpdated": 1693429947427 },
+    "global/spamBuyBlooks.js": { "lastUpdated": 1693429947429 },
+    "global/useAnyBlook.js": { "lastUpdated": 1693429947439 },
+    "global/intervals/autoAnswer.js": { "lastUpdated": 1693429947408 },
+    "global/intervals/highlightAnswers.js": { "lastUpdated": 1693429947410 },
+    "royale/autoAnswer.js": { "lastUpdated": 1693429947562 },
+    "royale/intervals/autoAnswer.js": { "lastUpdated": 1693429947571 }
+  },
+  "signature": "d430153cf54d4625be5f72653da3e34d862180d18304b325d73a2f907ea1f825"
+}

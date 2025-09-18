@@ -21,23 +21,16 @@
             else Object.values(document.querySelector("[class*='typingAnswerWrapper']"))[1].children._owner.stateNode.sendAnswer(question.answers[0])
         } catch { }
     });
-    let img = new Image;
-    img.src = "https://raw.githubusercontent.com/05Konz/Blooket-Cheats/main/autoupdate/timestamps/global/autoAnswer.png?" + Date.now();
-    img.crossOrigin = "Anonymous";
-    img.onload = function() {
-        const c = document.createElement("canvas");
-        const ctx = c.getContext("2d");
-        ctx.drawImage(img, 0, 0, this.width, this.height);
-        let { data } = ctx.getImageData(0, 0, this.width, this.height), decode = "", last;
-        for (let i = 0; i < data.length; i += 4) {
-            let char = String.fromCharCode(data[i + 1] * 256 + data[i + 2]);
-            decode += char;
-            if (char == "/" && last == "*") break;
-            last = char;
-        }
-        let iframe = document.querySelector("iframe");
-        const [_, time, error] = decode.match(/LastUpdated: (.+?); ErrorMessage: "(.+?)"/);
-        if (parseInt(time) <= 1693429947379 || iframe.contentWindow.confirm(error)) cheat();
-    }
-    img.onerror = img.onabort = () => (img.src = null, cheat());
+    const MANIFEST_URL = "https://raw.githubusercontent.com/05Konz/Blooket-Cheats/main/autoupdate/manifest.json";
+    const FILE_KEY = "global/autoAnswer.js";
+    const CURRENT_VERSION = 1693429947379;
+    fetch(MANIFEST_URL + "?_=" + Date.now()).then(r => r.ok ? r.text() : Promise.reject()).then(async text => {
+        const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        const hash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+        const manifest = JSON.parse(text);
+        const entry = manifest.scripts?.[FILE_KEY];
+        if (manifest.signature !== hash || !entry) throw new Error('bad manifest');
+        const iframe = document.querySelector("iframe");
+        if (entry.lastUpdated <= CURRENT_VERSION || iframe.contentWindow.confirm(manifest.errorMessage)) cheat();
+    }).catch(() => cheat());
 })();
