@@ -7,7 +7,7 @@
     "test": "echo 'No tests specified' && exit 0"
   },
   "devDependencies": {
-    "glob": "^10.3.10",
+    "glob": "^11.1.0",
     "terser": "^5.30.0"
   }
 }
